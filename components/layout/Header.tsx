@@ -39,27 +39,48 @@ export function Header() {
   const [hovered, setHovered] = useState(false);
   const [activeHref, setActiveHref] = useState(pathname);
   const lastScrollY = useRef(0);
+  const scrollFrame = useRef(0);
+  const hiddenRef = useRef(false);
 
   const hasUpcomingEvents = getUpcomingEvents(events).length > 0;
   const links = NAV_LINKS.filter((link) => !link.conditional || hasUpcomingEvents);
   const listenHref = socialLinks.spotify ?? "/music";
 
+  const revealNav = () => {
+    hiddenRef.current = false;
+    setHidden(false);
+  };
+
   useEffect(() => {
     lastScrollY.current = window.scrollY;
 
     const onScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY.current;
-      if (currentY <= 80 || delta < -4) {
-        setHidden(false);
-      } else if (delta > 4) {
-        setHidden(true);
-      }
-      lastScrollY.current = currentY;
+      if (scrollFrame.current) return;
+
+      scrollFrame.current = window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY.current;
+        let nextHidden: boolean | undefined;
+
+        if (currentY <= 80 || delta < -4) nextHidden = false;
+        else if (delta > 4) nextHidden = true;
+
+        if (nextHidden !== undefined && nextHidden !== hiddenRef.current) {
+          hiddenRef.current = nextHidden;
+          setHidden(nextHidden);
+        }
+
+        lastScrollY.current = currentY;
+        scrollFrame.current = 0;
+      });
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollFrame.current) window.cancelAnimationFrame(scrollFrame.current);
+      scrollFrame.current = 0;
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -91,7 +112,7 @@ export function Header() {
       <div
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-50 h-4"
-        onMouseEnter={() => setHidden(false)}
+        onMouseEnter={revealNav}
       />
       <header
         onMouseEnter={() => setHovered(true)}

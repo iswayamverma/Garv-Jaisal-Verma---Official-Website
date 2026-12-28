@@ -24,7 +24,6 @@
 
   html {
     background-color: #08080a;
-    scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
 
@@ -35,7 +34,6 @@
       radial-gradient(ellipse 48% 36% at 92% 14%, rgba(159, 18, 57, 0.045), transparent 75%),
       radial-gradient(ellipse 58% 40% at 5% 64%, rgba(180, 83, 9, 0.035), transparent 78%),
       linear-gradient(180deg, #08080a 0%, #0a090b 54%, #08080a 100%);
-    background-attachment: fixed;
     color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -104,7 +102,6 @@
   .soft-panel {
     background: rgba(14, 14, 18, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(16px);
   }
 
   .hero-glow {
@@ -112,20 +109,17 @@
       radial-gradient(ellipse at 48% 42%, rgba(217, 119, 6, 0.11), transparent 58%),
       radial-gradient(ellipse at 68% 38%, rgba(159, 18, 57, 0.07), transparent 60%),
       linear-gradient(to right, rgba(8, 8, 10, 0.2), rgba(8, 8, 10, 0.02));
-    filter: blur(120px);
   }
 
   .music-card {
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(14, 14, 18, 0.9);
-    backdrop-filter: blur(16px);
   }
 
   .ambient-glow {
     position: absolute;
     pointer-events: none;
     border-radius: 9999px;
-    filter: blur(110px);
   }
 }
 

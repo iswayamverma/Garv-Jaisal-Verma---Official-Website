@@ -22,7 +22,7 @@ export function CurrentRelease() {
     <section className="bg-transparent py-20 sm:py-24">
       <Container>
         <SectionHeading eyebrow="Current Release" title={release.title} className="mb-12" />
-        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-white/10 bg-[#0E0E12]/90 p-5 backdrop-blur-xl sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-10">
+        <div className="grid grid-cols-1 gap-8 rounded-2xl border border-white/10 bg-[#0E0E12]/90 p-5 sm:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:p-10">
           <div className="relative isolate">
             <div
               aria-hidden="true"
