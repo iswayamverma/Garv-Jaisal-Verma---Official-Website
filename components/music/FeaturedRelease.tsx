@@ -14,13 +14,24 @@ export function FeaturedRelease({ release }: { release: Release }) {
     <div>
       <SectionHeading eyebrow="Featured Release" title={release.title} className="mb-12" />
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-        <MediaSlot
-          publicId={release.artwork}
-          alt={`${release.title} artwork`}
-          icon="artwork"
-          label="Album Artwork"
-          aspect="square"
-        />
+        <div className="relative isolate">
+          <div
+            aria-hidden="true"
+            className="ambient-glow -inset-14 z-0 opacity-15"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(180,83,9,0.8), rgba(217,119,6,0.55) 38%, transparent 72%)",
+            }}
+          />
+          <MediaSlot
+            publicId={release.artwork}
+            alt={`${release.title} artwork`}
+            icon="artwork"
+            label="Album Artwork"
+            aspect="square"
+            className="relative z-10 overflow-hidden rounded-2xl border border-white/10 shadow-[0_32px_80px_rgba(180,83,9,0.14)]"
+          />
+        </div>
         <div className="flex flex-col gap-6">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-ember">
             {isUpcoming ? "Coming Soon" : "Out Now"} · {formatDate(release.releaseDate)}

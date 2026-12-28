@@ -2,41 +2,41 @@ import { artist } from "@/data/artist";
 import { isPlaceholder } from "@/lib/utils";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import { CtaLink } from "@/components/ui/CtaLink";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 
 export function AboutPreview() {
   const bioReady = !isPlaceholder(artist.shortBio);
 
   return (
-    <section className="bg-charcoal py-24 sm:py-32">
-      <Container className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+    <section id="about-preview" className="bg-transparent py-20 sm:py-24">
+      <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <div className="relative">
+          <div className="relative isolate">
             <div
-              aria-hidden
-              className="absolute -bottom-4 -right-4 h-full w-full border border-ember-deep/60"
+              aria-hidden="true"
+              className="ambient-glow -inset-10 opacity-100"
+              style={{
+                background: "radial-gradient(ellipse at center, rgba(217,119,6,0.09), transparent 70%)",
+              }}
             />
-            <div className="soft-panel relative overflow-hidden rounded-[1.6rem] p-3">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E12]/90 shadow-[0_24px_70px_rgba(217,119,6,0.08)]">
               <MediaSlot
                 publicId={artist.profileImages?.[0]}
                 alt={`${artist.name} portrait`}
                 icon="portrait"
                 label="Artist Portrait"
                 aspect="portrait"
-                className="rounded-[1.1rem]"
               />
             </div>
           </div>
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-ash">
-            {artist.name} — Mumbai Studio
+            {artist.name}
           </p>
         </div>
 
         <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-4">
-            <span className="h-px w-10 bg-ember" aria-hidden />
-            <p className="text-xs font-medium uppercase tracking-[0.28em] text-ember">About</p>
-          </div>
+          <SectionHeading eyebrow="Our Story" title="About" />
 
           {bioReady ? (
             <p className="text-balance font-display text-3xl font-medium leading-[1.15] text-paper sm:text-4xl lg:text-[2.75rem]">

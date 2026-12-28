@@ -20,7 +20,14 @@ export default function AboutPage() {
   const selectedWork = getLatestReleases(releases, 3);
 
   return (
-    <Container className="flex flex-col gap-24 py-32 sm:gap-32">
+    <Container className="relative isolate flex flex-col gap-20 py-20 sm:gap-24 sm:py-24">
+      <div
+        aria-hidden="true"
+        className="ambient-glow -top-28 left-[18%] -z-10 h-[30rem] w-[30rem] opacity-100"
+        style={{
+          background: "radial-gradient(ellipse at center, rgba(217,119,6,0.08), transparent 70%)",
+        }}
+      />
       <SectionHeading eyebrow="About" title={artist.name} as="h1" />
 
       <MediaSlot

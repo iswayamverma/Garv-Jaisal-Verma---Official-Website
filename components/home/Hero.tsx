@@ -13,7 +13,7 @@ export function Hero() {
   const ctaHref = !currentRelease ? "/music" : (primaryStreamingUrl(currentRelease) ?? "/music");
 
   return (
-    <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden bg-ink">
+    <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden bg-transparent">
       <div className="absolute inset-0">
         <div className="hero-glow absolute inset-0 opacity-90" aria-hidden="true" />
         <MediaSlot
@@ -34,20 +34,20 @@ export function Hero() {
           sizes="100vw"
           className="hidden size-full sm:block"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,8,7,0.3),rgba(9,8,7,0.76)_36%,rgba(9,8,7,0.94))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.3),rgba(8,8,10,0.76)_36%,#08080A_100%)]" />
       </div>
 
       <Waveform
         bars={90}
-        className="absolute inset-x-0 bottom-0 h-28 w-full text-ember/[0.14]"
+        className="absolute inset-x-0 bottom-0 h-28 w-full text-white/[0.07]"
       />
 
       <Container className="relative z-10 flex flex-col gap-8 pb-24 pt-28 sm:pt-36">
-        <p className="text-xs font-medium uppercase tracking-[0.32em] text-ember">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-amber-200/80">
           {artist.profession.join(" · ")}
         </p>
 
-        <h1 className="max-w-4xl text-balance text-6xl leading-[0.94] text-paper drop-shadow-[0_10px_35px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl">
+        <h1 className="max-w-4xl text-balance font-sans text-6xl font-semibold leading-[0.94] tracking-tight text-white drop-shadow-[0_10px_35px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl">
           {artist.name}
         </h1>
 

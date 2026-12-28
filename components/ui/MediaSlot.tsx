@@ -30,6 +30,7 @@ interface MediaSlotProps {
   label?: string;
   icon?: SlotIcon;
   aspect?: Aspect;
+  imageWidth?: number;
   sizes?: string;
   priority?: boolean;
   className?: string;
@@ -56,6 +57,7 @@ export function MediaSlot({
   label,
   icon = "photo",
   aspect = "square",
+  imageWidth = 1200,
   sizes = defaultSizes,
   priority = false,
   className,
@@ -96,8 +98,8 @@ export function MediaSlot({
       <CldImage
         src={publicId as string}
         alt={alt}
-        width={1200}
-        height={1200}
+        width={imageWidth}
+        height={imageWidth}
         sizes={sizes}
         priority={priority}
         quality="auto"

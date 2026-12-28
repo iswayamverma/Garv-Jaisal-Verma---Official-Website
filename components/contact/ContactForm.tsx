@@ -232,7 +232,7 @@ export function ContactForm() {
 }
 
 const inputClass =
-  "w-full border border-ash/30 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-ash/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember aria-[invalid=true]:border-ember disabled:opacity-50";
+  "w-full rounded-lg border border-white/10 bg-[#0E0E12]/90 px-4 py-3 text-sm text-white placeholder:text-[#71717A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 aria-[invalid=true]:border-amber-200/60 disabled:opacity-50";
 
 function Field({
   label,

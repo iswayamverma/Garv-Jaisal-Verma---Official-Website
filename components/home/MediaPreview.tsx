@@ -8,7 +8,7 @@ export function MediaPreview() {
   const photoSlots = Array.from({ length: 3 }, (_, i) => mediaKit.photos[i]);
 
   return (
-    <section className="bg-ink py-24 sm:py-32">
+    <section id="media-preview" className="bg-transparent py-20 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="For Press & Industry"
@@ -25,6 +25,8 @@ export function MediaPreview() {
               icon="photo"
               label="Press Photo"
               aspect="portrait"
+              className="overflow-hidden rounded-xl border border-white/10"
+              imageClassName="transition-transform duration-300 hover:scale-[1.03]"
             />
           ))}
         </div>

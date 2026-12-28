@@ -9,7 +9,7 @@ export function VideoSection() {
   if (!mediaKit.videoUrl) return null;
 
   return (
-    <section className="bg-ink py-24 sm:py-32">
+    <section className="bg-transparent py-20 sm:py-24">
       <Container>
         <SectionHeading eyebrow="Watch" title="Featured Video" className="mb-12" />
         <VideoSlot

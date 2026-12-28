@@ -11,7 +11,7 @@ export function MusicPreview() {
   if (latest.length === 0) return null;
 
   return (
-    <section className="bg-ink py-24 sm:py-32">
+    <section id="music-preview" className="bg-transparent py-20 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Discography"

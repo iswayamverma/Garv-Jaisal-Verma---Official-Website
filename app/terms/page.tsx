@@ -14,7 +14,7 @@ const LAST_UPDATED = "17 August 2026";
 
 export default function TermsPage() {
   return (
-    <Container className="flex flex-col gap-16 py-32">
+    <Container className="flex flex-col gap-16 py-20 sm:py-24">
       <SectionHeading eyebrow="Legal" title="Terms & Conditions" as="h1" />
 
       <div className="flex max-w-[70ch] flex-col gap-10">

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container className="flex min-h-[70vh] items-center justify-center py-32">
+    <Container className="flex min-h-[70vh] items-center justify-center py-20 sm:py-24">
       <EmptyState
         icon={Compass}
         title="Page Not Found"

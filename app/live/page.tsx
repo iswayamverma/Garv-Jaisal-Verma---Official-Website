@@ -19,7 +19,7 @@ export default function LivePage() {
   const upcomingEvents = getUpcomingEvents(events);
 
   return (
-    <Container className="flex flex-col gap-16 py-32">
+    <Container className="flex flex-col gap-16 py-20 sm:py-24">
       <SectionHeading eyebrow="On Stage" title="Live" as="h1" />
 
       {upcomingEvents.length === 0 ? (
@@ -29,7 +29,7 @@ export default function LivePage() {
           description="Upcoming shows and tour dates will be listed here as they're confirmed."
         />
       ) : (
-        <div>
+        <div className="divide-y divide-[#1A1A1A] border-y border-[#1A1A1A]">
           {upcomingEvents.map((event) => (
             <EventRow key={event.id} event={event} />
           ))}

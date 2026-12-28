@@ -14,7 +14,7 @@ export function LiveSection() {
   if (upcomingEvents.length === 0) return null;
 
   return (
-    <section className="bg-charcoal py-24 sm:py-32">
+    <section id="live-preview" className="bg-transparent py-20 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="On Stage"
@@ -26,7 +26,7 @@ export function LiveSection() {
           }
           className="mb-8"
         />
-        <div>
+        <div className="divide-y divide-[#1A1A1A] border-y border-[#1A1A1A]">
           {upcomingEvents.map((event) => (
             <EventRow key={event.id} event={event} />
           ))}

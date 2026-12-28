@@ -16,7 +16,7 @@ export default function ContactPage() {
   const contactEmail = mediaKit.contactEmail || "[BOOKING_EMAIL]";
 
   return (
-    <Container className="grid grid-cols-1 gap-16 py-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+    <Container className="grid grid-cols-1 gap-16 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
       <div className="flex flex-col gap-6">
         <SectionHeading
           eyebrow="Get In Touch"

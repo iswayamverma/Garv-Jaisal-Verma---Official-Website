@@ -36,6 +36,7 @@ export interface Track {
   id: string;
   trackNumber: number;
   title: string;
+  artwork?: string;
   duration?: string;
   streamingUrl?: string;
 }

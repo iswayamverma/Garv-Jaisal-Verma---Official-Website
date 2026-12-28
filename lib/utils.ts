@@ -95,6 +95,17 @@ export function getAllCredits(releases: Release[]) {
 export function sortTracks(tracks: Track[] = []): Track[] {
   return [...tracks].sort((a, b) => a.trackNumber - b.trackNumber);
 }
+
+export function slugifyTrackTitle(title: string): string {
+  return title
+    .replace(/\s*\(coming soon[^)]*\)/i, "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 /**
  * Flattens every track across all releases into one list for the Music
  * page's "Songs" tab — each track picks up its parent release's artwork,

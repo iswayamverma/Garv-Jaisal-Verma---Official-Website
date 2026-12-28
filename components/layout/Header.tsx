@@ -3,24 +3,45 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { CtaLink } from "@/components/ui/CtaLink";
+import {
+  AudioLines,
+  CalendarDays,
+  Disc3,
+  Image,
+  Info,
+  Mail,
+  Music2,
+} from "lucide-react";
 import { NAV_LINKS, SITE_NAME } from "@/lib/constants";
 import { events } from "@/data/events";
 import { getUpcomingEvents, cn } from "@/lib/utils";
 import { socialLinks } from "@/data/social";
 
+const sectionIds: Record<string, string> = {
+  "/about": "about-preview",
+  "/music": "music-preview",
+  "/live": "live-preview",
+  "/media": "media-preview",
+  "/contact": "contact-cta",
+};
+
+const navIcons = {
+  "/about": Info,
+  "/music": Music2,
+  "/live": CalendarDays,
+  "/media": Image,
+  "/contact": Mail,
+} as const;
+
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [activeHref, setActiveHref] = useState(pathname);
   const lastScrollY = useRef(0);
 
   const hasUpcomingEvents = getUpcomingEvents(events).length > 0;
   const links = NAV_LINKS.filter((link) => !link.conditional || hasUpcomingEvents);
-
   const listenHref = socialLinks.spotify ?? "/music";
 
   useEffect(() => {
@@ -28,131 +49,110 @@ export function Header() {
 
     const onScroll = () => {
       const currentY = window.scrollY;
-      setScrolled(currentY > 8);
-
-      // Ignore tiny jitters (e.g. iOS bounce scroll) so the header doesn't
-      // flicker; only react once the user has scrolled a meaningful amount.
       const delta = currentY - lastScrollY.current;
-      if (Math.abs(delta) < 8) return;
-
-      // Never hide the header while it's within the first screen's worth
-      // of scroll (still over the Hero) or while the mobile menu is open.
-      if (currentY < 120 || open) {
+      if (currentY <= 80 || delta < -4) {
         setHidden(false);
-      } else {
-        setHidden(delta > 0);
+      } else if (delta > 4) {
+        setHidden(true);
       }
-
       lastScrollY.current = currentY;
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
+  }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+    if (pathname !== "/") return;
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+    const targets = Object.entries(sectionIds)
+      .map(([href, id]) => ({ href, element: document.getElementById(id) }))
+      .filter((target): target is { href: string; element: HTMLElement } => Boolean(target.element));
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const match = targets.find(({ element }) => element === visible.target);
+        if (match) setActiveHref(match.href);
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.2, 0.5] }
+    );
+
+    targets.forEach(({ element }) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300 ease-out",
-        scrolled || open ? "border-b border-paper/10 bg-ink/80 shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-md" : "bg-transparent",
-        hidden && !open ? "-translate-y-full" : "translate-y-0"
-      )}
-    >
-      <Container className="flex h-20 items-center justify-between">
+    <>
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-50 h-4"
+        onMouseEnter={() => setHidden(false)}
+      />
+      <header
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className={cn(
+          "fixed left-1/2 top-5 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#262626] bg-[#141414]/90 px-2 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 sm:gap-1.5 sm:px-3",
+          hidden && !hovered
+            ? "pointer-events-none -translate-y-24 opacity-0"
+            : "translate-y-0 opacity-100"
+        )}
+      >
         <Link
           href="/"
-          className="font-display text-lg tracking-tight text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+          aria-label={`${SITE_NAME} home`}
+          title={SITE_NAME}
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-9"
         >
-          {SITE_NAME}
+          <AudioLines className="size-[18px]" aria-hidden="true" />
         </Link>
+        <span aria-hidden="true" className="mx-0.5 h-5 w-px bg-[#2a2a2a]" />
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
+        <nav aria-label="Primary" className="flex items-center gap-0.5 sm:gap-1">
           {links.map((link) => {
-            const active = pathname === link.href;
+            const Icon = navIcons[link.href as keyof typeof navIcons];
+            const active = pathname === "/" ? activeHref === link.href : pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
+                aria-label={link.label}
+                title={link.label}
                 className={cn(
-                  "relative text-xs font-medium uppercase tracking-[0.2em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember",
-                  active ? "text-ember" : "text-paper/80 hover:text-paper"
+                  "group relative flex size-8 items-center justify-center rounded-full transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-9",
+                  active ? "text-amber-200/90" : "text-[#71717A] hover:text-white"
                 )}
               >
-                {link.label}
+                <Icon className="size-4" aria-hidden="true" />
+                <span className="pointer-events-none absolute left-1/2 top-[calc(100%+0.65rem)] hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-[#262626] bg-[#141414] px-2.5 py-1.5 text-[10px] font-medium text-white shadow-lg sm:block sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
+                  {link.label}
+                </span>
               </Link>
             );
           })}
-          <CtaLink href={listenHref} variant="secondary" className="px-5 py-2.5 text-xs">
-            Listen
-          </CtaLink>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex size-11 items-center justify-center text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember lg:hidden"
+        <span aria-hidden="true" className="mx-0.5 h-5 w-px bg-[#2a2a2a]" />
+        <a
+          href={listenHref}
+          target={listenHref.startsWith("http") ? "_blank" : undefined}
+          rel={listenHref.startsWith("http") ? "noopener noreferrer" : undefined}
+          aria-label="Listen"
+          title="Listen"
+          className="group relative flex size-8 shrink-0 items-center justify-center rounded-full text-[#71717A] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-9"
         >
-          {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
-        </button>
-      </Container>
-
-      <div
-        id="mobile-nav"
-        className={cn(
-          "grid overflow-hidden bg-ink transition-[grid-template-rows] duration-300 ease-out lg:hidden",
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        )}
-      >
-        <div className="overflow-hidden">
-          <Container as="div" className="flex flex-col gap-1 pb-8 pt-2">
-            {links.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "border-b border-paper/10 py-4 font-display text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember",
-                    active ? "text-ember" : "text-paper"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <CtaLink
-              href={listenHref}
-              onClick={() => setOpen(false)}
-              variant="primary"
-              className="mt-6 w-full"
-            >
-              Listen
-            </CtaLink>
-          </Container>
-        </div>
-      </div>
-    </header>
+          <Disc3 className="size-4" aria-hidden="true" />
+          <span className="pointer-events-none absolute left-1/2 top-[calc(100%+0.65rem)] hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-[#262626] bg-[#141414] px-2.5 py-1.5 text-[10px] font-medium text-white shadow-lg sm:block sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
+            Listen
+          </span>
+        </a>
+      </header>
+    </>
   );
 }

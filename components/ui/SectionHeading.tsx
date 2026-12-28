@@ -29,11 +29,11 @@ export function SectionHeading({
         className
       )}
     >
-      <div className={cn("flex flex-col gap-3", align === "center" ? "items-center" : null)}>
+      <div className={cn("flex flex-col", align === "center" ? "items-center" : null)}>
         {eyebrow ? (
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-ember">{eyebrow}</p>
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#52525B]">{eyebrow}</p>
         ) : null}
-        <HeadingTag className="text-balance font-display text-4xl leading-[1.05] text-paper sm:text-5xl">
+        <HeadingTag className="mb-4 text-balance font-sans text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl">
           {title}
         </HeadingTag>
         {description ? (

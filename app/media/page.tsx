@@ -22,7 +22,7 @@ export default function MediaPage() {
   const contactEmail = mediaKit.contactEmail || "[BOOKING_EMAIL]";
 
   return (
-    <Container className="flex flex-col gap-24 py-32 sm:gap-32">
+    <Container className="flex flex-col gap-20 py-20 sm:gap-24 sm:py-24">
       <SectionHeading
         eyebrow="Press & Industry"
         title="Media / EPK"
@@ -43,8 +43,10 @@ export default function MediaPage() {
       <BioSection name={artist.name} bio={mediaKit.fullBio} />
 
       <div>
-        <SectionHeading title="Photos" as="h2" className="mb-10" />
-        <PhotoLightbox photos={photoSlots} altPrefix={artist.name} />
+        <div id="photos">
+          <SectionHeading title="Photos" as="h2" className="mb-10" />
+          <PhotoLightbox photos={photoSlots} altPrefix={artist.name} />
+        </div>
       </div>
 
       {mediaKit.videoUrl ? (

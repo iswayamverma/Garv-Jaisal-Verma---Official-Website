@@ -97,7 +97,7 @@ export function CustomSelect({
       {open ? (
         <ul
           role="listbox"
-          className="absolute z-20 mt-1 w-full border border-ash/30 bg-ink shadow-lg"
+          className="absolute z-20 mt-1 w-full rounded-lg border border-white/10 bg-[#0E0E12]/95 shadow-lg backdrop-blur-xl"
         >
           {options.map((opt) => (
             <li key={opt} role="option" aria-selected={value === opt}>

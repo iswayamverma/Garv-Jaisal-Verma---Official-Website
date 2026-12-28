@@ -23,7 +23,7 @@ export default function MusicPage() {
   const credits = getAllCredits(releases);
 
   return (
-    <Container className="flex flex-col gap-24 py-32 sm:gap-32">
+    <Container className="flex flex-col gap-20 py-20 sm:gap-24 sm:py-24">
       <SectionHeading eyebrow="Discography" title="Music" as="h1" />
 
       {releases.length === 0 ? (

@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "tertiary";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember disabled:cursor-not-allowed disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ember px-7 py-3.5 text-ink hover:bg-ember-light active:bg-ember-deep",
-  secondary: "border border-ash/40 px-7 py-3.5 text-paper hover:border-ember hover:text-ember",
+  primary: "bg-white px-5 py-2.5 text-[#0A0A0A] hover:bg-[#E4E4E7] active:bg-[#D4D4D8]",
+  secondary: "border border-[#262626] bg-[#141414] px-5 py-2.5 text-white hover:border-[#3F3F46]",
   tertiary:
-    "px-0 py-2 text-paper underline decoration-ash/50 underline-offset-4 hover:text-ember hover:decoration-ember",
+    "px-0 py-2 text-[#A1A1AA] hover:text-white",
 };
 
 interface CtaLinkProps {

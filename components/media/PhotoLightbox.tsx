@@ -70,7 +70,7 @@ export function PhotoLightbox({ photos, altPrefix }: PhotoLightboxProps) {
               type="button"
               onClick={() => setOpenIndex(i)}
               aria-label={`View ${altPrefix} press photo ${i + 1} larger`}
-              className="group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+              className="group overflow-hidden rounded-xl border border-[#1E1E1E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
             >
               <MediaSlot
                 publicId={publicId}
@@ -78,7 +78,7 @@ export function PhotoLightbox({ photos, altPrefix }: PhotoLightboxProps) {
                 icon="photo"
                 label="Press Photo"
                 aspect="portrait"
-                className="transition-opacity group-hover:opacity-90"
+                className="rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </button>
           ) : (
@@ -100,7 +100,7 @@ export function PhotoLightbox({ photos, altPrefix }: PhotoLightboxProps) {
           onClick={close}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/95 p-4 backdrop-blur-sm"
         >
           <button
             type="button"
